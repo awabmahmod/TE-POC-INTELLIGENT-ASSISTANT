@@ -1,0 +1,211 @@
+[
+  {
+    "question": "How much does it cost to transfer balance and what is the maximum per month?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.736,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "عايز أحول رصيد لحد، أعمل إيه؟",
+    "style": "dialect",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.723,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "How can I borrow credit when my balance runs out?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.617,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "ممكن أتسلف رصيد؟ وبكام الرسوم؟",
+    "style": "dialect",
+    "in_scope": true,
+    "retrieval_hit": false,
+    "best_similarity": 0.646,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "How do I set a limit on my postpaid bill?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.678,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "كيف أحظر الأرقام المزعجة من الاتصال بي؟",
+    "style": "msa",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.699,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "How much is the Call Filter service for prepaid?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.701,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "إزاي أحول ميجابايتس لأخويا؟",
+    "style": "dialect",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.615,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "What is the minimum and maximum data I can transfer with 7aweli Net?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.775,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "Is Wi-Fi calling free?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.763,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "What is the students line package and how much does it cost?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.681,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "خط طلاب المدارس بكام؟",
+    "style": "dialect",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.691,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "Which apps can I use with the Streaming Monthly package?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.703,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "How do I subscribe to Nitro Extra Monthly?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.721,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "Can I use WE Air 460 in more than one location?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.721,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "ما صلاحية باقة Super Kix 120؟",
+    "style": "msa",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.687,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "How much is the PREMIUM router?",
+    "style": "en",
+    "in_scope": true,
+    "retrieval_hit": true,
+    "best_similarity": 0.708,
+    "predicted_in_scope": true,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "Who won the 2022 FIFA World Cup?",
+    "style": "en",
+    "in_scope": false,
+    "retrieval_hit": null,
+    "best_similarity": 0.431,
+    "predicted_in_scope": false,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  },
+  {
+    "question": "اديني وصفة كشري",
+    "style": "dialect",
+    "in_scope": false,
+    "retrieval_hit": null,
+    "best_similarity": 0.453,
+    "predicted_in_scope": false,
+    "answer": null,
+    "cites_source": null,
+    "judge_verdict": null
+  }
+]

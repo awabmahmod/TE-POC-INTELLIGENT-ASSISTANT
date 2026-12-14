@@ -1,0 +1,19 @@
+{"question": "How much does it cost to transfer balance and what is the maximum per month?", "style": "en", "expected_slug": "balance-transfer-1", "reference": "Dial *551*number*Amount#; fee is 2% of the amount (minimum 20 PT); max 500 EGP monthly for prepaid, 150 EGP for Indigo."}
+{"question": "عايز أحول رصيد لحد، أعمل إيه؟", "style": "dialect", "expected_slug": "balance-transfer-1", "reference": "اطلب *551*الرقم*المبلغ#، والرسوم 2% من المبلغ بحد أدنى 20 قرش."}
+{"question": "How can I borrow credit when my balance runs out?", "style": "en", "expected_slug": "salefny-extra", "reference": "Salefny Extra: dial *504# to borrow up to 48 EGP; repaid from next recharge plus 1 EGP fee per 4 EGP; for prepaid and control customers."}
+{"question": "ممكن أتسلف رصيد؟ وبكام الرسوم؟", "style": "dialect", "expected_slug": "salefny-extra", "reference": "خدمة سلفني Extra: اطلب *504# للاقتراض حتى 48 جنيه، والرسوم 1 جنيه لكل 4 جنيه."}
+{"question": "How do I set a limit on my postpaid bill?", "style": "en", "expected_slug": "bill-limit", "reference": "Dial *883# to set the bill limit; SMS at 100% of the limit; editable anytime in the month."}
+{"question": "كيف أحظر الأرقام المزعجة من الاتصال بي؟", "style": "msa", "expected_slug": "call-filter", "reference": "خدمة حظر المكالمات: اطلب *205# للتفعيل و *205*1# لإضافة أرقام، حتى 10 أرقام، 3 جنيه شهريًا للكارت ومجانية للفاتورة."}
+{"question": "How much is the Call Filter service for prepaid?", "style": "en", "expected_slug": "call-filter", "reference": "3 EGP/month or 30 PT/day for prepaid; free for postpaid."}
+{"question": "إزاي أحول ميجابايتس لأخويا؟", "style": "dialect", "expected_slug": "data-transfer", "reference": "خدمة حوللي نت: اطلب *552#، لازم تكون مشترك في باقة Nitro، من 100 إلى 500 ميجا."}
+{"question": "What is the minimum and maximum data I can transfer with 7aweli Net?", "style": "en", "expected_slug": "data-transfer", "reference": "Minimum 100 MB per transaction, maximum 500 MB per month; WE customers only; must be on a NITRO package."}
+{"question": "Is Wi-Fi calling free?", "style": "en", "expected_slug": "wifi-calling", "reference": "The service has no subscription fee, but calls are charged at the regular call rate."}
+{"question": "What is the students line package and how much does it cost?", "style": "en", "expected_slug": "students-line", "reference": "For school students with the Ministry tablet: 1 GB for 5 EGP valid 1 month, auto-renews."}
+{"question": "خط طلاب المدارس بكام؟", "style": "dialect", "expected_slug": "students-line", "reference": "1 جيجا بـ 5 جنيه صالحة لمدة شهر لطلاب المدارس اللي معاهم تابلت الوزارة."}
+{"question": "Which apps can I use with the Streaming Monthly package?", "style": "en", "expected_slug": "streaming-monthly", "reference": "YouTube, Netflix, WE TV and Shahid; dial *999*3500#."}
+{"question": "How do I subscribe to Nitro Extra Monthly?", "style": "en", "expected_slug": "extra-monthly", "reference": "Dial *999*101# or call 111 from a WE number."}
+{"question": "Can I use WE Air 460 in more than one location?", "style": "en", "expected_slug": "we-air-460-prepaid", "reference": "Only one location, but a one-time fee of EGP 46 adds an additional location."}
+{"question": "ما صلاحية باقة Super Kix 120؟", "style": "msa", "expected_slug": "super-kix-120", "reference": "صلاحية الباقة 28 يومًا."}
+{"question": "How much is the PREMIUM router?", "style": "en", "expected_slug": "premium-router", "reference": "Cash price 1,500 EGP (ZXHN H188A, AC-1200)."}
+{"question": "Who won the 2022 FIFA World Cup?", "style": "en", "expected_slug": null, "reference": "Out of scope: the assistant should say it could not find this in Telecom Egypt sources."}
+{"question": "اديني وصفة كشري", "style": "dialect", "expected_slug": null, "reference": "خارج النطاق: يجب أن يعتذر المساعد لعدم وجود المعلومة في مصادر المصرية للاتصالات."}

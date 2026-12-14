@@ -1,0 +1,36 @@
+[project]
+name = "te-assistant"
+version = "0.1.0"
+description = "Telecom Egypt intelligent assistant: local RAG + ASR + TTS (Arabic, Egyptian dialect, English)"
+authors = [
+    { name = "awab mahmod", email = "awabmahmod408@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "faster-whisper>=1.2.1",
+    "gradio>=6.33.0",
+    "ollama>=0.6.5",
+    "piper-tts>=1.9.1",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "rank-bm25>=0.2.2",
+    "requests>=2.34.2",
+    "trafilatura>=2.4.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "anthropic>=2.20.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+    "pytest>=9.2.0",
+]
