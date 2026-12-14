@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #fff; }
+    #voice-caption { position: absolute; left: 200px; top: 300px; width: 360px; }
+    #voice-step { font-size: 28px; font-weight: 700; color: #f6a623; letter-spacing: 0.08em; }
+    #voice-title { margin-top: 18px; font-size: 54px; font-weight: 900; line-height: 1.08; }
+    #voice-body { margin-top: 26px; font-size: 28px; line-height: 1.45; color: #d9ccef; }
+    #voice-frame { position: absolute; left: 610px; top: 165px; width: 1200px; height: 750px; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #fff; }
+    #voice-zoom { position: absolute; inset: 0; }
+    #voice-capture { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="voice" data-width="1920" data-height="1080">
+    <div id="voice-caption">
+      <div id="voice-step">02</div>
+      <div id="voice-title">…or just say it</div>
+      <div id="voice-body">Whisper transcribes a real laptop-mic question; the answer is spoken back and shown as text.</div>
+    </div>
+    <div id="voice-frame">
+      <div id="voice-zoom">
+        <video id="voice-capture" src="assets/voice.mp4" class="clip" data-start="0" data-duration="7.64" data-track-index="1"
+          data-media-start="0.4" data-playback-rate="1.4" muted playsinline></video>
+      </div>
+    </div>
+    <audio id="voice-answer-audio" src="assets/voice_answer.wav" class="clip" data-start="4.05"
+      data-duration="3.59" data-track-index="2" data-volume="1" data-fade-out="0.6" data-hf-media-start-basis="local"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#voice-step", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.fromTo("#voice-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#voice-body", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#voice-frame", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0);
+    tl.to(["#voice-caption", "#voice-frame"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 7.24);
+    window.__timelines["voice"] = tl;
+  </script>
+</template>

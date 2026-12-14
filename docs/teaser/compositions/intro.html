@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #fff; }
+    #intro-block { position: absolute; left: 200px; top: 330px; width: 1520px; }
+    #intro-kicker { font-size: 30px; font-weight: 700; color: #f6a623; letter-spacing: 0.12em; }
+    #intro-title { margin-top: 22px; font-size: 104px; font-weight: 900; line-height: 1.02; }
+    #intro-tagline { margin-top: 34px; font-size: 36px; color: #d9ccef; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-block">
+      <div id="intro-kicker">TELECOM EGYPT · ON-PREMISES POC</div>
+      <div id="intro-title">Intelligent Assistant</div>
+      <div id="intro-tagline">Voice and text · Arabic, Egyptian dialect, English · every answer cited</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The title is on screen from frame 0: that frame is the thumbnail.
+    tl.fromTo("#intro-title", { scale: 1.04, transformOrigin: "0% 50%" }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+    tl.fromTo("#intro-tagline", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.4);
+    tl.to("#intro-block", { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.6);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

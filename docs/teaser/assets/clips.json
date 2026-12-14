@@ -1,0 +1,37 @@
+{
+  "voice": {
+    "file": "assets/voice.mp4",
+    "duration": 12.6,
+    "marks": {
+      "answer": 6.07
+    }
+  },
+  "upload": {
+    "file": "assets/upload.mp4",
+    "duration": 19.2,
+    "marks": {
+      "answer": 14.18
+    }
+  },
+  "diagnostics": {
+    "file": "assets/diagnostics.mp4",
+    "duration": 16.8,
+    "marks": {
+      "answer": 10.8
+    }
+  },
+  "dialect": {
+    "file": "assets/dialect.mp4",
+    "duration": 15.87,
+    "marks": {
+      "answer": 10.89
+    }
+  },
+  "refusal": {
+    "file": "assets/refusal.mp4",
+    "duration": 14.23,
+    "marks": {
+      "answer": 9.26
+    }
+  }
+}

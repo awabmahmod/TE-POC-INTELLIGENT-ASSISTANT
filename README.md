@@ -4,6 +4,21 @@ A voice and text assistant that answers customer questions from **te.eg** and fr
 It works in **Arabic, Egyptian dialect and English** and cites its sources.
 Every model runs locally. No external API is used in the answer path.
 
+## Demo
+[![Teaser: dialect question, voice question, document upload, off-topic refusal and diagnostics](docs/media/teaser.gif)](docs/media/teaser.mp4)
+
+Live screen captures of the running app (click the preview for the full 58-second video, with the real spoken answer). Model wait
+times are cut out; the real voice turn takes about 7 s on a laptop GPU.
+
+| Dialect question with cited answer | Voice question, spoken answer |
+|---|---|
+| ![Dialect question](docs/media/chat_dialect.png) | ![Voice answer](docs/media/voice_answer.png) |
+| **Uploaded image, answered from it** | **Off-topic question, polite refusal** |
+| ![Document upload](docs/media/document_upload.png) | ![Off-topic refusal](docs/media/off_topic.png) |
+| **Diagnostics: health checks and retrieval-only search** | **Start screen** |
+| ![Diagnostics](docs/media/diagnostics.png) | ![Home](docs/media/home.png) |
+
+## How it works
 | Stage | Local component |
 |---|---|
 | Speech → text | faster-whisper `large-v3-turbo` (int8, GPU if available, VAD noise filtering, language restricted to Arabic or English) |
@@ -58,6 +73,15 @@ uv run python eval/run_eval.py      # retrieval hit@5 on eval/questions.jsonl (l
 uv run python eval/run_eval.py --answers                        # also generates answers and checks they cite a source
 uv run python eval/run_eval.py --voice "data/real mic audio test data"   # adds real-mic recordings (eval/voice_questions.jsonl)
 uv run python eval/run_eval.py --judge   # adds an LLM judge for answer quality (benchmark only, needs ANTHROPIC_API_KEY)
+```
+
+## Re-recording the demo video
+The teaser is built from live captures of the app with [HyperFrames](https://hyperframes.heygen.com) (HTML → MP4):
+```bash
+uv run python app.py                                            # in one terminal
+node docs/teaser/record_demo.mjs <voice-question.wav>           # drives the app, writes clips + screenshots
+node docs/teaser/build_composition.mjs                          # writes the scenes from docs/teaser/assets/clips.json
+cd docs/teaser && npx hyperframes render -o ../media/teaser.mp4
 ```
 
 ## Configuration

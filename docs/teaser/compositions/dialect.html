@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #fff; }
+    #dialect-caption { position: absolute; left: 200px; top: 300px; width: 360px; }
+    #dialect-step { font-size: 28px; font-weight: 700; color: #f6a623; letter-spacing: 0.08em; }
+    #dialect-title { margin-top: 18px; font-size: 54px; font-weight: 900; line-height: 1.08; }
+    #dialect-body { margin-top: 26px; font-size: 28px; line-height: 1.45; color: #d9ccef; }
+    #dialect-frame { position: absolute; left: 610px; top: 165px; width: 1200px; height: 750px; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #fff; }
+    #dialect-zoom { position: absolute; inset: 0; }
+    #dialect-capture { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="dialect" data-width="1920" data-height="1080">
+    <div id="dialect-caption">
+      <div id="dialect-step">01</div>
+      <div id="dialect-title">Ask in Egyptian dialect</div>
+      <div id="dialect-body">Answers come from te.eg, in the customer's language, with numbered sources.</div>
+    </div>
+    <div id="dialect-frame">
+      <div id="dialect-zoom">
+        <video id="dialect-capture" src="assets/dialect.mp4" class="clip" data-start="0" data-duration="9.98" data-track-index="1"
+          data-media-start="0.4" data-playback-rate="1.4" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dialect-step", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.fromTo("#dialect-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#dialect-body", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#dialect-frame", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0);
+    tl.fromTo("#dialect-zoom", { scale: 1, transformOrigin: "12.9% 48.3%" }, { scale: 1.45, duration: 0.7, ease: "power2.inOut" }, 7.49);
+    tl.to(["#dialect-caption", "#dialect-frame"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 9.58);
+    window.__timelines["dialect"] = tl;
+  </script>
+</template>

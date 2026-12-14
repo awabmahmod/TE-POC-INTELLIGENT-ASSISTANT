@@ -16,3 +16,4 @@ TE Website Virtual Assistant_Case Study (1).pdf
 # Tooling caches
 .pytest_cache/
 node_modules/
+.hyperframes/

@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #fff; }
+    #outro-heading { position: absolute; left: 200px; top: 220px; font-size: 64px; font-weight: 900; }
+    #outro-stats { position: absolute; left: 200px; top: 360px; width: 1520px; display: flex; gap: 40px; }
+    .outro-stat { flex: 1; padding: 34px 30px; border-radius: 18px; background: rgba(255, 255, 255, 0.08); }
+    .outro-value { font-size: 72px; font-weight: 900; color: #f6a623; }
+    .outro-label { margin-top: 12px; font-size: 28px; line-height: 1.35; color: #d9ccef; }
+    #outro-link { position: absolute; left: 200px; top: 720px; font-size: 34px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-heading">Measured, not just demoed</div>
+    <div id="outro-stats">
+      <div id="outro-stat-text" class="outro-stat"><div class="outro-value">17/17</div><div class="outro-label">typed questions find the right te.eg page</div></div>
+      <div id="outro-stat-voice" class="outro-stat"><div class="outro-value">5/5</div><div class="outro-label">real-mic dialect recordings answered with a source</div></div>
+      <div id="outro-stat-speed" class="outro-stat"><div class="outro-value">~7 s</div><div class="outro-label">spoken question to spoken answer on a laptop GPU</div></div>
+      <div id="outro-stat-cloud" class="outro-stat"><div class="outro-value">0</div><div class="outro-label">cloud APIs in the answer path</div></div>
+    </div>
+    <div id="outro-link">github.com/awabmahmod/TE-POC-INTELLIGENT-ASSISTANT</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-heading", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo(".outro-stat", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.15 }, 0.35);
+    tl.fromTo("#outro-link", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.3);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

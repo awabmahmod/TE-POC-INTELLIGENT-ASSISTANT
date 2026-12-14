@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: Inter, sans-serif; color: #fff; }
+    #refusal-caption { position: absolute; left: 200px; top: 300px; width: 360px; }
+    #refusal-step { font-size: 28px; font-weight: 700; color: #f6a623; letter-spacing: 0.08em; }
+    #refusal-title { margin-top: 18px; font-size: 54px; font-weight: 900; line-height: 1.08; }
+    #refusal-body { margin-top: 26px; font-size: 28px; line-height: 1.45; color: #d9ccef; }
+    #refusal-frame { position: absolute; left: 610px; top: 165px; width: 1200px; height: 750px; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); background: #fff; }
+    #refusal-zoom { position: absolute; inset: 0; }
+    #refusal-capture { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="refusal" data-width="1920" data-height="1080">
+    <div id="refusal-caption">
+      <div id="refusal-step">04</div>
+      <div id="refusal-title">Knows what it doesn't know</div>
+      <div id="refusal-body">Off-topic questions get a polite refusal, never an invented answer.</div>
+    </div>
+    <div id="refusal-frame">
+      <div id="refusal-zoom">
+        <video id="refusal-capture" src="assets/refusal.mp4" class="clip" data-start="0" data-duration="8.81" data-track-index="1"
+          data-media-start="0.4" data-playback-rate="1.4" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#refusal-step", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.fromTo("#refusal-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#refusal-body", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#refusal-frame", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0);
+    tl.fromTo("#refusal-zoom", { scale: 1, transformOrigin: "12.9% 48.3%" }, { scale: 1.45, duration: 0.7, ease: "power2.inOut" }, 6.33);
+    tl.to(["#refusal-caption", "#refusal-frame"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 8.41);
+    window.__timelines["refusal"] = tl;
+  </script>
+</template>
