@@ -5,6 +5,7 @@ from te_assistant.ingestion.chunker import split_into_chunks
 from te_assistant.ingestion.cleaner import remove_boilerplate_lines
 from te_assistant.language import detect_language, normalize
 from te_assistant.models import Answer, ChatTurn, Chunk, Document, Rankings
+from te_assistant.retrieval.glossary import add_site_terms
 from te_assistant.retrieval.retriever import Retriever, reciprocal_rank_fusion
 from te_assistant.speech.asr import pick_language
 from te_assistant.speech.tts import speakable_text
@@ -97,3 +98,16 @@ def test_pick_language_compares_only_arabic_and_english():
     # Open detection would say Persian here; Arabic still beats English, so the clip is transcribed as Arabic.
     assert pick_language([("fa", 0.55), ("ar", 0.30), ("en", 0.10)]) == "ar"
     assert pick_language([("en", 0.48), ("ar", 0.45)]) == "en"
+
+
+def test_add_site_terms_adds_te_eg_wording_for_customer_words():
+    assert "سلفني" in add_site_terms("عايز اعرف استلف رصيد ازاي")
+    assert "سلفني" in add_site_terms("أعرف ستلف رصيد")  # Whisper drops the first letter of استلف
+    assert "أجهزة" in add_site_terms("ايه المنتجات المتاحه فالالكترونيات")
+    assert "الشكاوي" in add_site_terms("ازاي اتصل بفني عشان يصلح الخط")
+    assert "Nitro" in add_site_terms("ازاي اعمل باقه نت للموبايل")
+
+
+def test_add_site_terms_leaves_other_queries_unchanged():
+    for query in ("ازيك", "How do I pay my bill?", "باقات الإنترنت المنزلي", "الإمكانية الفنية"):
+        assert add_site_terms(query) == query

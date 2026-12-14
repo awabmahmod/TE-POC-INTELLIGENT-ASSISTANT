@@ -5,10 +5,12 @@ Always (local, free):
   - scope detection: are off-topic questions refused and on-topic ones answered?
   - similarity stats, to calibrate settings.min_similarity
 Optional:
-  --answers  generate full answers with the local LLM and check they cite a source
-  --judge    grade answers against the reference with Claude Haiku (benchmark only; needs credentials)
+  --answers    generate full answers with the local LLM and check they cite a source
+  --judge      grade answers against the reference with Claude Haiku (benchmark only; needs credentials)
+  --voice DIR  also run eval/voice_questions.jsonl on the recordings in DIR: character error rate of the
+               transcript, detected language and retrieval hit (recordings stay out of git, like data/)
 
-Usage:  uv run python eval/run_eval.py [--answers] [--judge]
+Usage:  uv run python eval/run_eval.py [--answers] [--judge] [--voice DIR]
 """
 
 import argparse
@@ -19,6 +21,7 @@ from pathlib import Path
 
 from te_assistant.config import settings
 from te_assistant.factory import create_assistant
+from te_assistant.language import tokenize
 
 EVAL_DIR = Path(__file__).parent
 JUDGE_MODEL = "claude-haiku-5-5"
@@ -45,10 +48,23 @@ class Result:
     judge_verdict: str | None = None
 
 
+@dataclass
+class VoiceResult:
+    file: str
+    reference: str
+    transcript: str
+    language: str
+    char_error_rate: float
+    retrieval_hit: bool
+    answer: str | None = None
+    cites_source: bool | None = None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--answers", action="store_true", help="also generate answers with the local LLM")
     parser.add_argument("--judge", action="store_true", help="grade answers with Claude Haiku (implies --answers)")
+    parser.add_argument("--voice", type=Path, metavar="DIR", help="folder with the recordings in voice_questions.jsonl")
     args = parser.parse_args()
 
     assistant = create_assistant(settings)
@@ -62,6 +78,16 @@ def main() -> None:
     output.write_text(json.dumps([asdict(r) for r in results], ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nDetails saved to {output}")
 
+    if args.voice:
+        voice_items = [json.loads(line) for line in (EVAL_DIR / "voice_questions.jsonl").open(encoding="utf-8")]
+        voice_results = [evaluate_voice(assistant, item, args.voice, with_answer=args.answers) for item in voice_items]
+        print_voice_report(voice_results)
+        voice_output = EVAL_DIR / "voice_results.json"
+        voice_output.write_text(
+            json.dumps([asdict(r) for r in voice_results], ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"\nDetails saved to {voice_output}")
+
 
 def evaluate(assistant, item: dict, with_answer: bool) -> Result:
     retrieval = assistant.search(item["question"], uploads=None)
@@ -70,7 +96,7 @@ def evaluate(assistant, item: dict, with_answer: bool) -> Result:
         question=item["question"],
         style=item["style"],
         in_scope=slug is not None,
-        retrieval_hit=any(r.chunk.source.endswith(f"/{slug}") for r in retrieval.chunks) if slug else None,
+        retrieval_hit=_found_page(retrieval, slug) if slug else None,
         best_similarity=round(retrieval.best_similarity, 3),
         predicted_in_scope=retrieval.best_similarity >= settings.min_similarity,
     )
@@ -79,6 +105,40 @@ def evaluate(assistant, item: dict, with_answer: bool) -> Result:
         result.answer = answer.text
         result.cites_source = bool(answer.cited_sources())
     return result
+
+
+def evaluate_voice(assistant, item: dict, clip_dir: Path, with_answer: bool) -> VoiceResult:
+    transcript = assistant.transcriber.transcribe(clip_dir / item["file"])
+    result = VoiceResult(
+        file=item["file"],
+        reference=item["transcript"],
+        transcript=transcript.text,
+        language=transcript.language,
+        char_error_rate=round(char_error_rate(item["transcript"], transcript.text), 3),
+        retrieval_hit=_found_page(assistant.search(transcript.text, uploads=None), item["expected_slug"]),
+    )
+    if with_answer:
+        # Answering the transcript as text is what ask_voice does after speech-to-text, minus the speech synthesis.
+        answer = assistant.ask_text(transcript.text, history=[], uploads=None)
+        result.answer = answer.text
+        result.cites_source = bool(answer.cited_sources())
+    return result
+
+
+def char_error_rate(reference: str, hypothesis: str) -> float:
+    """Character edit distance per reference character, after folding spelling variants and dropping punctuation."""
+    ref, hyp = " ".join(tokenize(reference)), " ".join(tokenize(hypothesis))
+    row = list(range(len(hyp) + 1))
+    for i, ref_char in enumerate(ref, start=1):
+        diagonal, row[0] = row[0], i
+        for j, hyp_char in enumerate(hyp, start=1):
+            diagonal, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, diagonal + (ref_char != hyp_char))
+    return row[-1] / max(len(ref), 1)
+
+
+def _found_page(retrieval, slug: str) -> bool:
+    """True if a retrieved source is the expected page or one under it (the slug is a whole path segment)."""
+    return any(slug in r.chunk.source.split("/") for r in retrieval.chunks)
 
 
 def grade_with_claude(results: list[Result], questions: list[dict]) -> None:
@@ -124,6 +184,18 @@ def print_report(results: list[Result]) -> None:
     misses = [r for r in in_scope if not r.retrieval_hit]
     for miss in misses:
         print(f"  MISS: {miss.question}")
+
+
+def print_voice_report(results: list[VoiceResult]) -> None:
+    print(f"\nVoice ({len(results)} recordings)")
+    print(f"Mean character error rate: {statistics.mean(r.char_error_rate for r in results):.3f}")
+    print(f"Detected as Arabic:        {_share(r.language == 'ar' for r in results)}")
+    print(f"Retrieval hit@{settings.top_k}:          {_share(r.retrieval_hit for r in results)}")
+    if any(r.answer is not None for r in results):
+        print(f"Answers citing a source:   {_share(r.cites_source for r in results)}")
+    for result in results:
+        mark = "hit " if result.retrieval_hit else "MISS"
+        print(f"  {mark} CER {result.char_error_rate:.2f}  heard: {result.transcript}")
 
 
 def _share(flags) -> str:

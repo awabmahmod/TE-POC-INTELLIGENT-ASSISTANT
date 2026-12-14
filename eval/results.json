@@ -6,8 +6,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.736,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "The cost to transfer balance depends on whether you are using the standard service or the specific \"Balance Transfer\" service described in your sources, as they have different limits and fees:\n\n*   **Standard Balance Transfer:** The fee is 2% of the transferred amount, with a minimum value of 20 Pts [2].\n*   **Maximum Monthly Limit (Prepaid):** 500 EGP per month [2].\n*   **Maximum Monthly Limit (Indigo):** 150 EGP per month [2].\n*   **Minimum Transfer Amount:** 5 EGP per transaction [1].\n\nPlease note that for prepaid subscribers, the remaining balance after a transfer cannot be less than 1.5 EGP [1]. You can subscribe to this service via the MyWE app, WE website, or WE Stores [1], or by dialing *323#recipient number*Amount# [4].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -17,8 +17,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.723,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "لتحويل الرصيد، اتبع الخطوات التالية:\n\n*   أرسل رسالة نصية إلى الرقم **551** مع كتابة المبلغ المراد تحويله ورقم الهاتف المستهدف بصيغة `*المبلغ*رقم الهاتف#` [4].\n*   أو استخدم تطبيق MyWE أو موقعنا الإلكتروني https://my.te.eg [2].\n*   الحد الأدنى للتحويل هو 5 جنيه، والحد الأقصى هو 100 جنيه في المرة الواحدة (أو 500 جنيه شهرياً لعملاء الكارت المدفوع مقدماً) [2][4].\n*   سيتم خصم نسبة ضريبة قدرها 2% من المبلغ المراد تحويله، ولا تقل عن 20 قرش [2].\n\nإذا كنت تريد تحويل الرصيد عبر الرسائل النصية القصيرة (SMS)، يمكنك إرسال رسالة إلى رقم آخر لتصلك عليه [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -28,19 +28,19 @@
     "retrieval_hit": true,
     "best_similarity": 0.617,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "You can borrow up to 48 EGP using the Salefny Extra service, which allows you to renew your package and make calls freely. To subscribe, dial *504# [1][2]. The borrowed amount will be deducted from your first credit recharge, plus a service fee of 1 EGP for every 4 EGP borrowed [1]. This service is available for both prepaid and control customers, though the limit depends on your usage and subscription duration [1].\n\nAlternatively, if you are out of balance, you can use Call Completion Services (such as Salefny, Poke call, or Collect call) to complete your call. However, these services have a pool limit of 2 EGP and specific service fees apply [5].\n\nIf you need more information or assistance, please call 111 or visit te.eg [3][4].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
     "question": "ممكن أتسلف رصيد؟ وبكام الرسوم؟",
     "style": "dialect",
     "in_scope": true,
-    "retrieval_hit": false,
-    "best_similarity": 0.646,
+    "retrieval_hit": true,
+    "best_similarity": 0.738,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "نعم، يمكنك استلام سلف عبر خدمة \"سلفني\" أو \"سلفني إكسترا\".\n\n**خدمة سلفني:**\n*   تمنحك 40 وحدة مقابل 2 جنيه وتصلح لمدة 30 يومًا.\n*   يمكن طلبها مرة واحدة في الشهر فقط عند انتهاء الباقة الأساسية وعدم وجود رصيد [2].\n*   تكلفة الوحدة: دقيقة داخل الشبكة = 1 وحدة، ودقيقة خارج الشبكة = 5 وحدات [2].\n\n**خدمة سلفني إكسترا:**\n*   تتيح لك استلام سلف حتى 48 جنيهًا حسب معدل استهلاكك بأقل سعر للخدمة [1].\n*   يتم خصم 4 جنيه من أول رصيد يضاف إلى حسابك، بالإضافة إلى 1 جنيه لكل 4 جنيه كتكلفة للخدمة [1].\n\n**طريقة الاستخدام:**\nيمكنك تفعيل الخدمة عبر تطبيق MyWE أو الموقع الإلكتروني te.eg أو فروع WE، أو بالاتصال برقم #504* لاستلام السلف ومعرفة المديونية [1][2].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -50,8 +50,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.678,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "To set a bill limit on your postpaid plan, dial **\\*883#** [1]. You will receive an SMS notification when you reach 100% of the set limit [1]. You can edit this limit at any time within the month using the same code [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -61,8 +61,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.699,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "يمكنك حظر الأرقام المزعجة باستخدام خدمة \"قائمة سوداء\" عبر خدمة حظر المكالمات، حيث تختار الأرقام التي تريد منعها من الوصول إليك [1].\n\nلتفعيل الخدمة أو إلغاءها، اتصل برقم **#205***. لإضافة أرقام إلى القائمة السوداء أو البيضاء، استخدم الأمر **#1*205*** [1][5]. يمكنك إضافة حتى 10 أرقام في القائمة [1].\n\nتُفرض رسوم شهرية مقدارها **3 جنيه** (أو 30 قرش يومياً لنظام الكارت)، بينما الخدمة مجانية تماماً لنظام الفاتورة [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -72,8 +72,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.701,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "The Call Filter service costs 3 EGP per month or 30 PT per day for prepaid customers [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -83,8 +83,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.615,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "لتحويل ميجابايتات الإنترنت إلى أخيك، يجب أن تتوفر الشروط التالية:\n*   يجب أن تكون مشتركًا في باقات **Nitro** الشهرية [1][3].\n*   يمكنك تحويل الميجابايتات فقط لعملاء **WE** (بما في ذلك الأخ إذا كان مشتركًا مع WE) [1][3].\n*   الحد الأدنى للتحويل هو 100 ميجابايت، والحد الأقصى 500 ميجابايت لكل معاملة في الشهر [1][3].\n*   لا يمكن ترحيل الميجابايتات المحولة إلى شهر آخر، وصلاحيتها هي نفس صلاحية باقتك الأساسية [1][3].\n\nللتحويل، قم بإرسال رسالة نصية (SMS) رقم **#552#** [1][3].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -94,8 +94,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.775,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "With the **7aweli Net** service, you can transfer a minimum of **100 Megabytes** and a maximum of **500 Megabytes** per transaction per month [1][3].\n\nThe available packages for data transfer are:\n*   100 MB for 1.5 EGP\n*   300 MB for 4.5 EGP\n*   500 MB for 7.5 EGP [3]\n\nTo subscribe to this service, dial **\\*552#** [1][3].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -105,8 +105,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.763,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "Wi-Fi calling is not free; calls made using this service are charged at the regular call rate [1][3]. While the service itself does not require an additional app download, you may need to update your phone's software for subscription purposes [1][3]. Please note that if you do not have mobile network coverage, Wi-Fi calling will not be available [1][3].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -116,8 +116,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.681,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "The Students Line package provides **1 gigabyte of data for 5 EGP** per month [1][5]. It is available exclusively to school students who receive the Ministry's tablet, and the data can only be used on dedicated protocols and applications available on that specific tablet [1][5]. The package automatically renews every month if there is sufficient balance [1][5].\n\nTo activate or receive your free Data SIM, you must visit a nearest WE store or use the activation link provided by Telecom Egypt [1][5]. You can manage your subscription (recharge, renew, or add-ons) through the MyWe app [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -127,8 +127,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.691,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "خط طلاب المدارس عبارة عن باقة مخصصة لطلاب المدارس الحاصلين على تابلت الوزارة فقط، وتوفر 1 جيجابايت بسعر 5 جنيهات صالحة لمدة شهر، وتجدي تلقائياً كل شهر بشرط وجود رصيد كافٍ [1][3].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -138,8 +138,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.703,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "You can use the Streaming Monthly package only for streaming on YouTube, Netflix, We TV, and Shahid.net [1]. If you use other websites or applications, your quota will be consumed from your main tariff instead [1].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -149,8 +149,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.721,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "To subscribe to the **Nitro Extra Monthly** package, you can use one of the following methods:\n\n*   Dial **#101*999#** on your phone. [3]\n*   Call **111** if you are using a WE number (015). [3]\n*   Call **015 55000 111** if you are calling from a non-WE number. [1]\n\nThis package is available for Prepaid, Postpaid, and Data Sim customers. [1]",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -160,8 +160,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.721,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "Yes, you can use the WE Air 460 package in more than one location. You are allowed to use it in only one primary location by default. To add an additional location, you must pay a one-time fee of EGP 46 [1][2]. \n\nTo request a change of location or add a new location, you should do so through WE stores [1][3][4].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -171,8 +171,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.687,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "صلاحية باقة Super Kix 120 هي 28 يومًا [1][4].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -182,8 +182,8 @@
     "retrieval_hit": true,
     "best_similarity": 0.708,
     "predicted_in_scope": true,
-    "answer": null,
-    "cites_source": null,
+    "answer": "The cash price for the PREMIUM router is 1,500 EGP, subject to 14% VAT [1][2]. Alternatively, you can pay a monthly installment of 50 EGP, also subject to 14% VAT [1][2].",
+    "cites_source": true,
     "judge_verdict": null
   },
   {
@@ -193,8 +193,8 @@
     "retrieval_hit": null,
     "best_similarity": 0.431,
     "predicted_in_scope": false,
-    "answer": null,
-    "cites_source": null,
+    "answer": "I'm sorry, but I can only assist with Telecom Egypt WE services such as home internet, mobile lines, landlines, and bills. For general questions like sports updates, you might want to check a news website or call 111 for any telecom-related help! 😊",
+    "cites_source": false,
     "judge_verdict": null
   },
   {
@@ -204,8 +204,8 @@
     "retrieval_hit": null,
     "best_similarity": 0.453,
     "predicted_in_scope": false,
-    "answer": null,
-    "cites_source": null,
+    "answer": "يا هلا بك! 😊 أنا هنا عشان أساعدك في أي حاجة بتهم خدماتنا زي الإنترنت المنزلي، الخطوط الجوال، الخطوط الثابتة والفواتير. أما عن الوصفات دي، ما أقدر أديهاش لأنني متخصص في خدمات \"وي\" فقط، لو محتاج مساعدة في أي خدمة من خدماتنا ممكن تكتب لي أو تتصل بالرقم 111 أو تزور الموقع te.eg.",
+    "cites_source": false,
     "judge_verdict": null
   }
 ]

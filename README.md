@@ -8,7 +8,7 @@ Every model runs locally. No external API is used in the answer path.
 |---|---|
 | Speech → text | faster-whisper `large-v3-turbo` (int8, GPU if available, VAD noise filtering, language restricted to Arabic or English) |
 | Knowledge base | te.eg sitemap → trafilatura main-text extraction → paragraph chunks |
-| Retrieval | `bge-m3` embeddings (Ollama) in ChromaDB **+** BM25 keywords, merged with Reciprocal Rank Fusion |
+| Retrieval | `bge-m3` embeddings (Ollama) in ChromaDB **+** BM25 keywords, merged with Reciprocal Rank Fusion; a small glossary adds te.eg's own wording to the search (e.g. الإلكترونيات → أجهزة, استلف → سلفني) |
 | Answer | `qwen3.5:4b` (Ollama, thinking off), grounded prompt with `[n]` citations, a friendly reply to greetings and a polite refusal when out of scope |
 | Uploaded images | `qwen3.5:4b`, the same model, reads the text in the image (Arabic and English) |
 | Text → speech | Piper voices `ar_JO-kareem-medium` / `en_US-lessac-medium` (with automatic Arabic diacritization) |
@@ -19,6 +19,8 @@ Every model runs locally. No external API is used in the answer path.
 - [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/download)
 - Optional: an NVIDIA GPU with 8 GB or more. Everything also runs on CPU, just slower.
 - About 12 GB of free disk space for models.
+- About 10 GB of free RAM for voice. Whisper, the answer model and the embedder are all loaded at once;
+  with browsers and Docker open on a 24 GB laptop, voice turns failed with CUDA or allocation errors.
 
 ## Setup
 ```bash
@@ -53,6 +55,8 @@ On Windows, set `PYTHONUTF8=1` before running scripts that print Arabic to the c
 ```bash
 uv run pytest -q                    # unit tests for the pure logic (no models needed)
 uv run python eval/run_eval.py      # retrieval hit@5 on eval/questions.jsonl (local, free)
+uv run python eval/run_eval.py --answers                        # also generates answers and checks they cite a source
+uv run python eval/run_eval.py --voice "data/real mic audio test data"   # adds real-mic recordings (eval/voice_questions.jsonl)
 uv run python eval/run_eval.py --judge   # adds an LLM judge for answer quality (benchmark only, needs ANTHROPIC_API_KEY)
 ```
 
@@ -68,11 +72,11 @@ src/te_assistant/
   assistant.py              orchestrator: text/voice question → Answer
   factory.py                wires concrete models into the assistant
   ingestion/                crawler, file loaders, chunker
-  retrieval/                embedder, hybrid store (vector + BM25), RRF retriever
+  retrieval/                embedder, hybrid store (vector + BM25), RRF retriever, query glossary
   generation/               prompts, Ollama chat and vision clients
   speech/                   Whisper ASR, Piper TTS
   diagnostics.py            health checks for the UI
 notebooks/walkthrough.ipynb step-by-step explanation of the ASR and RAG pipeline
-eval/                       question set and evaluation script
+eval/                       text and voice question sets, evaluation script
 tests/                      unit tests
 ```

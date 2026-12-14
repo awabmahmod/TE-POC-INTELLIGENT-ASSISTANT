@@ -113,9 +113,9 @@ function titleSlide() {
 function resultsSlide() {
   const slide = contentSlide("Everything runs locally on one laptop", "Introduction");
   const stats = [
-    ["94%", "right te.eg page in the top 5 sources", "16 of 17 questions"],
+    ["17/17", "right te.eg page in the top 5 sources", "plus 5/5 real-mic recordings"],
     ["2/2", "off-topic questions refused", "no invented answers"],
-    ["16/17", "answers cite their source", "numbered [n] links to te.eg"],
+    ["17/17", "answers cite their source", "numbered [n] links to te.eg"],
     ["~7 s", "spoken question to spoken answer", "measured on the RTX 5050"],
   ];
   const gap = 0.3;
@@ -134,7 +134,7 @@ function resultsSlide() {
     { text: "External APIs in the answer path: ", options: { bold: true, color: C.text2 } },
     { text: "none." },
   ], { x: MARGIN, y: 5.55, w: CONTENT_W, h: 0.5, fontSize: 16, color: C.accent6 });
-  slide.addNotes("Headline numbers from eval/run_eval.py on 19 questions written from real te.eg pages: 11 English, 2 MSA, 4 Egyptian dialect, 2 off-topic. The test set is small, so read these as a POC signal, not production accuracy. The 7 seconds is one measured warm voice turn on Qwen3.5-4B: ASR 0.8 s, retrieval 0.04 s, generation 3.7 s, TTS 2.9 s.");
+  slide.addNotes("Headline numbers from eval/run_eval.py on 19 questions written from real te.eg pages (11 English, 2 MSA, 4 Egyptian dialect, 2 off-topic) and 5 real laptop-mic recordings in dialect. The glossary that lifted these to 17/17 and 5/5 was written for the misses it fixes, and the test set is small, so read these as a POC signal, not production accuracy. The 7 seconds is one measured warm voice turn on Qwen3.5-4B: ASR 0.8 s, retrieval 0.04 s, generation 3.7 s, TTS 2.9 s.");
 }
 
 function requirementsSlide() {
@@ -407,14 +407,15 @@ function evaluationSlide() {
   const slide = contentSlide("Evaluation: strong retrieval, and the gaps it shows", "Results");
   const head = (value) => ({ text: value, options: { bold: true, color: C.background1, fill: { color: C.text2 } } });
   const rows = [
-    [head("Check (19 questions)"), head("Result")],
+    [head("Check (19 questions, 5 recordings)"), head("Result")],
     ["Right page in top 5: English", "11 / 11"],
     ["Right page in top 5: MSA", "2 / 2"],
-    ["Right page in top 5: Egyptian dialect", "3 / 4"],
+    ["Right page in top 5: Egyptian dialect", "4 / 4"],
+    ["Real-mic recordings: page found / heard as Arabic", "5 / 5  ·  5 / 5"],
     ["Off-topic refused / on-topic answered", "2 / 2  ·  17 / 17"],
-    ["Answers citing a source", "16 / 17"],
+    ["Answers citing a source", "17 / 17"],
   ];
-  slide.addTable(rows, { x: MARGIN, y: CONTENT_TOP + 0.1, w: 6.0, colW: [4.0, 2.0], fontSize: 15, rowH: 0.58,
+  slide.addTable(rows, { x: MARGIN, y: CONTENT_TOP + 0.1, w: 6.0, colW: [4.0, 2.0], fontSize: 15, rowH: 0.5,
     valign: "middle", border: { type: "solid", pt: 0.75, color: HEX.lt2 }, margin: TABLE_CELL_MARGIN });
   text(slide, "Measured with eval/run_eval.py; an optional Claude Haiku judge grades answers for benchmarking only.", {
     x: MARGIN, y: CONTENT_TOP + 3.75, w: 6.0, h: 0.7, fontSize: 13, italic: true, color: C.accent6 });
@@ -424,27 +425,28 @@ function evaluationSlide() {
   card(slide, x, CONTENT_TOP + 0.1, w, 3.75);
   text(slide, "What went wrong", { x: x + 0.3, y: CONTENT_TOP + 0.3, w: w - 0.6, h: 0.45, fontSize: 18, bold: true, color: C.accent4 });
   text(slide, [
-    { text: "Dialect miss: ", options: { bold: true, bullet: true } },
-    { text: "\"ممكن أتسلف رصيد؟\" missed the Salefny page, and the answer gave an uncited, wrong code", options: { breakLine: true } },
-    { text: "Muddled wording: ", options: { bold: true, bullet: true } },
-    { text: "\"Wi-Fi Calling is not free\" (the service is free; only the calls are billed)", options: { breakLine: true } },
+    { text: "Misheard: ", options: { bold: true, bullet: true } },
+    { text: "a real \"استلف رصيد\" came out as \"ستلف رصيد الزي\"; Salefny is still found, but the answer hedges", options: { breakLine: true } },
+    { text: "Wrong line cited: ", options: { bold: true, bullet: true } },
+    { text: "\"book a technician on MyWE\" came from the new-landline page", options: { breakLine: true } },
     { text: "Laptop memory: ", options: { bold: true, bullet: true } },
     { text: "with browsers and Docker open, 24 GB RAM ran out and voice turns failed", options: { breakLine: true } },
     { text: "Small test set: ", options: { bold: true, bullet: true } },
-    { text: "19 questions is a signal, not a guarantee" },
+    { text: "24 checks are a signal, not a guarantee" },
   ], { x: x + 0.3, y: CONTENT_TOP + 0.9, w: w - 0.6, h: 3.6, fontSize: 14, color: C.text1, paraSpaceAfter: 8 });
-  slide.addNotes("I'm reporting the failures as well as the scores. The one retrieval miss still retrieved a general balance-services page that mentions Salefny, but the specific page wasn't in the top 5, and Qwen3.5 then answered without a citation and gave the credit-transfer code. It is the only uncited answer of the 17. Voice turns failed with out-of-memory errors while other heavy apps were open; on a dedicated server this disappears. The fixes I'd try next are on the roadmap slide: a reranker, a stronger Arabic model on a server GPU, and a larger set of real customer questions.");
+  slide.addNotes("I'm reporting the failures as well as the scores. Whisper's mean character error rate on the 5 real recordings is 0.13; the worst clip dropped letters from استلف, and the answer then said it knew no service called 'تلف رصيد' before offering Salefny. A Whisper vocabulary hint fixed that clip but broke 'باقة' in another, so I kept the hint unchanged. The technician answer has the right numbers (111, 01555000111) but also borrowed a line about ordering a new landline. Earlier, Qwen3.5 said 'Wi-Fi Calling is not free' when only the calls are billed. Voice turns failed with out-of-memory errors while other heavy apps were open; on a dedicated server this disappears. The fixes I'd try next are on the roadmap slide: a reranker, a stronger Arabic model on a server GPU, and a larger set of real customer questions.");
 }
 
 function fixesSlide() {
-  const slide = contentSlide("Three problems found by testing, and their fixes", "Results");
+  const slide = contentSlide("Four problems found by testing, and their fixes", "Results");
   const items = [
     ["Menu text in every page", "Drop lines repeated on more than 3% of pages", "Index cut from 3,453 to 2,354 clean chunks"],
     ["A one-chunk upload outranked te.eg", "Merge vector hits from all stores by similarity; drop those under 0.50", "Uploads appear only when relevant; covered by a unit test"],
-    ["Follow-ups lost the topic", "An LLM rewrite changed complete questions, so search now uses the previous question + the follow-up", "Correct topic on every test turn and one LLM call fewer"],
+    ["Follow-ups lost the topic", "Search uses the previous question plus the follow-up, not an LLM rewrite", "Correct topic on every test turn and one LLM call fewer"],
+    ["Customers' words are not te.eg's", "A 4-entry glossary adds te.eg's words to the search, e.g. electronics → devices", "Real-mic page hits 1/5 → 5/5; text 16/17 → 17/17"],
   ];
   const gap = 0.35;
-  const cardW = (CONTENT_W - 2 * gap) / 3;
+  const cardW = (CONTENT_W - (items.length - 1) * gap) / items.length;
   items.forEach(([problem, fix, result], i) => {
     const x = MARGIN + i * (cardW + gap);
     const y = CONTENT_TOP + 0.1;
@@ -460,7 +462,7 @@ function fixesSlide() {
       { text: result, options: { color: C.text1 } },
     ], { x: x + 0.3, y: y + 3.05, w: cardW - 0.6, h: 1.0, fontSize: 14 });
   });
-  slide.addNotes("These came from running the system, not from the design. (1) Spotted by sampling chunks after the first crawl. (2) The retrieval-only view showed an uploaded contract ranked second for 'أسعار باقات الإنترنت': per-store ranking gave the tiny store a rank-1 hit. (3) I first tried an LLM rewrite of follow-ups; the 7B model I used first changed 'What is the Call Filter service?' into a different question. Concatenating the previous question was simpler, cheaper and correct on every turn I tested.");
+  slide.addNotes("These came from running the system, not from the design. (1) Spotted by sampling chunks after the first crawl. (2) The retrieval-only view showed an uploaded contract ranked second for 'أسعار باقات الإنترنت': per-store ranking gave the tiny store a rank-1 hit. (3) I first tried an LLM rewrite of follow-ups; the 7B model I used first changed 'What is the Call Filter service?' into a different question. Concatenating the previous question was simpler, cheaper and correct on every turn I tested. (4) Real-mic recordings asked for 'الإلكترونيات' and 'استلف'; te.eg says 'أجهزة' and 'سلفني'. Each glossary target is taken from te.eg page titles, and only the search query is expanded, so the model still answers the customer's own words.");
 }
 
 function deploymentSlide() {

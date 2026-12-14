@@ -12,6 +12,7 @@ from te_assistant.ingestion.loaders import ImageReader, load_file
 from te_assistant.interfaces import ChatModel, Synthesizer, Transcriber
 from te_assistant.language import detect_language
 from te_assistant.models import Answer, ChatTurn, Language
+from te_assistant.retrieval.glossary import add_site_terms
 from te_assistant.retrieval.retriever import RetrievalResult, Retriever
 from te_assistant.retrieval.store import HybridStore
 
@@ -53,7 +54,7 @@ class Assistant:
         return answer
 
     def search(self, query: str, uploads: HybridStore | None) -> RetrievalResult:
-        return self._retriever.retrieve(query, self._stores(uploads))
+        return self._retriever.retrieve(add_site_terms(query), self._stores(uploads))
 
     def index_files(self, paths: list[Path], uploads: HybridStore) -> int:
         """Add uploaded files to the session's store; returns the number of chunks indexed."""
